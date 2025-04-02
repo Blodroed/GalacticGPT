@@ -16,11 +16,11 @@ RUN apt-get update && apt-get install -y \
 COPY . /app
 
 # Install Python dependencies
-# RUN pip install --upgrade pip
-RUN pip install --no-cache-dir --no-deps -r requirements.txt
+RUN pip install --upgrade pip
+RUN pip install --no-cache-dir -r requirements.txt
 
 # Expose a port (if needed for a web app; otherwise, this can be omitted)
-# EXPOSE 5000
+EXPOSE 5000
 
 # Set the default command to run the script
 CMD ["python", "main.py"]

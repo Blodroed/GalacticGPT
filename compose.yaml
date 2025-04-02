@@ -4,5 +4,10 @@ services:
       context: .
       dockerfile: Dockerfile
     working_dir: /app
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_ENV: production
+      FLASK_APP: main.py
     command: python main.py
-    stdin_open: true
+    stdin_open: false
