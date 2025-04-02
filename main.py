@@ -1,3 +1,4 @@
+from flask import Flask, jsonify, request
 from chatterbot import ChatBot
 from chatterbot.trainers import JsonFileTrainer
 from chatterbot.trainers import ListTrainer
@@ -7,14 +8,18 @@ import os
 # Chatbot instance with name, add "read_only=True" to prevent training
 chatbot = ChatBot(
     "GalacticGPT",
+    read_only=True,
     logic_adapters=[
         {
             "import_path": "chatterbot.logic.BestMatch",
             "default_response": "It looks like the thing you are looking for does not exist.",
             "maximum_similarity_threshold": 0.70,
         }
-    ],
+    ]
 )
+
+# Flask app instance
+app = Flask(__name__)
 
 
 # Set up custom empire training
@@ -58,9 +63,12 @@ def list_train_json(chatbot, json_folder):
 # List of exit conditions
 exit_conditions = (":q", ":quit", ":exit", ":Q")
 
-
-def display_intro():
-    intro = r"""
+@app.route("/", methods=["GET"])
+def intro():
+    """
+    Handle the initial connection and display the intro message.
+    """
+    intro_text = r"""
     ╔═══════════════════════════════════════════════════════════════════════════════════════════╗
     ║                                                                                           ║
     ║                                                                                           ║
@@ -77,32 +85,35 @@ def display_intro():
     ║                   Type ':q', ':quit', or ':exit' to end the conversation.                 ║
     ╚═══════════════════════════════════════════════════════════════════════════════════════════╝
     """
-    print(intro)
+    return jsonify({"intro": intro_text})
 
+def send_chatbot_message(message):
+    """
+    Send a message to the chatbot and return the response.
+    """
+    # Preprocess the message if needed
+    preprocessed_message = message.lower()
+    response = chatbot.get_response(preprocessed_message)
+    return response
 
-if __name__ == "__main__":
-    display_intro()
-    print("Do you wish to train the chatbot? (y/n)")
-    train = input().strip().lower()
-    if train == "y":
-        print("Training the chatbot...")
+@app.route("/", methods=["POST"])
+def chat():
+    """
+    Handle a persistent chat session with the chatbot.
+    """
+    user_message = request.json.get("message", "")
+    if not user_message:
+        return jsonify({"error": "No message provided"}), 400
+    
+    if user_message == ":train":
         # Train the chatbot with the JSON file
         json_file = "./data/"
         print(f"Resolved JSON file path: {json_file}")
-        # if not os.path.exists(json_file):
-        #     print(f"File {json_file} not found. Please ensure the file exists.")
-        # else:
-        #     print(f"File {json_file} exists.")
         list_train_json(chatbot, json_file)
-    elif train == "n":
-        print("Skipping training.")
-    else:
-        print("Invalid input. Skipping training.")
+        return jsonify({"response": "Training completed!"})
 
-    while True:
-        query = input("> ")
-        if query in exit_conditions:
-            print("Closing GalacticGPT. Hail the Empire!")
-            break
-        else:
-            print(f"⚫ {chatbot.get_response(query.lower())}")
+    response = chatbot.get_response(user_message.lower())
+    return jsonify({"response": str(response)})
+
+if __name__ == "__main__":
+    app.run(debug=True)
