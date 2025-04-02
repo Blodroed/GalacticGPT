@@ -3,9 +3,14 @@ from chatterbot.trainers import JsonFileTrainer, ListTrainer
 import os
 import json
 
+# Path to the SQLite database
+DATABASE_PATH = "db.sqlite3"
+
 # Chatbot instance
 chatbot = ChatBot(
     "GalacticGPT",
+    storage_adapter="chatterbot.storage.SQLStorageAdapter",
+    database_uri=f"sqlite:///{DATABASE_PATH}",
     read_only=False,  # Allow training
     logic_adapters=[
         {
@@ -15,6 +20,16 @@ chatbot = ChatBot(
         }
     ]
 )
+
+def wipe_database():
+    """
+    Wipe the SQLite database by deleting the file.
+    """
+    if os.path.exists(DATABASE_PATH):
+        os.remove(DATABASE_PATH)
+        print(f"Database {DATABASE_PATH} has been wiped.")
+    else:
+        print(f"No database found at {DATABASE_PATH} to wipe.")
 
 def train_with_json_file(chatbot, json_file):
     """
@@ -71,6 +86,12 @@ def train_with_list(chatbot, json_file):
 
 if __name__ == "__main__":
     print("Welcome to GalacticGPT Trainer!")
+    
+    # Ask if the user wants to wipe the database
+    wipe_choice = input("Do you want to wipe the database before training? (yes/no): ").strip().lower()
+    if wipe_choice in ["yes", "y"]:
+        wipe_database()
+
     print("1. Train with a single JSON file")
     print("2. Train with all JSON files in a folder")
     print("3. Train with a list-based approach (single JSON file)")
