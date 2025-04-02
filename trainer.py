@@ -6,21 +6,6 @@ import json
 # Path to the SQLite database
 DATABASE_PATH = "db.sqlite3"
 
-# Chatbot instance
-chatbot = ChatBot(
-    "GalacticGPT",
-    storage_adapter="chatterbot.storage.SQLStorageAdapter",
-    database_uri=f"sqlite:///{DATABASE_PATH}",
-    read_only=False,  # Allow training
-    logic_adapters=[
-        {
-            "import_path": "chatterbot.logic.BestMatch",
-            "default_response": "It looks like the thing you are looking for does not exist.",
-            "maximum_similarity_threshold": 0.70,
-        }
-    ]
-)
-
 def wipe_database():
     """
     Wipe the SQLite database by deleting the file.
@@ -91,6 +76,21 @@ if __name__ == "__main__":
     wipe_choice = input("Do you want to wipe the database before training? (yes/no): ").strip().lower()
     if wipe_choice in ["yes", "y"]:
         wipe_database()
+
+    # Initialize the chatbot after the database wipe decision
+    chatbot = ChatBot(
+        "GalacticGPT",
+        storage_adapter="chatterbot.storage.SQLStorageAdapter",
+        database_uri=f"sqlite:///{DATABASE_PATH}",
+        read_only=False,  # Allow training
+        logic_adapters=[
+            {
+                "import_path": "chatterbot.logic.BestMatch",
+                "default_response": "It looks like the thing you are looking for does not exist.",
+                "maximum_similarity_threshold": 0.70,
+            }
+        ]
+    )
 
     print("1. Train with a single JSON file")
     print("2. Train with all JSON files in a folder")
