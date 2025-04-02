@@ -1,0 +1,8 @@
+services:
+  galacticgpt:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /app
+    command: python main.py
+    stdin_open: true

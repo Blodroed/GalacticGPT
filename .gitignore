@@ -1,0 +1,9 @@
+.venv
+db.sqlite3
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+db.sqlite3-shm
+db.sqlite3-wal
+GalacticGPT.7z
