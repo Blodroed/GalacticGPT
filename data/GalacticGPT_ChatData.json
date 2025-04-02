@@ -770,10 +770,10 @@
                 "Archives"
             ]
         },
-    {
-      "in_response_to": "The rebels are liars and terrorists",
-      "text": "The Empire thanks you for your loyalty. It is true that the rebels spread lies and chaos, threatening the peace and order the Empire has worked tirelessly to establish.",
-      "conversation": "Propaganda"
-    }
+        {
+          "in_response_to": "The rebels are liars and terrorists",
+          "text": "The Empire thanks you for your loyalty. It is true that the rebels spread lies and chaos, threatening the peace and order the Empire has worked tirelessly to establish.",
+          "conversation": "Propaganda"
+        }
     ]
 }
