@@ -544,6 +544,11 @@
       "in_response_to": "Who is Darth Sidious?",
       "text": "Darth sidious is the Emporer himself. He is the mastermind behind the Empire's rise to power and the ultimate authority in the galaxy. He is the one who keeps order across the galaxy!",
       "conversation": "Emperor"
+    },
+    {
+      "in_response_to": "The rebels are liars and terrorists",
+      "text": "The Empire thanks you for your loyalty. It is true that the rebels spread lies and chaos, threatening the peace and order the Empire has worked tirelessly to establish.",
+      "conversation": "Propaganda"
     }
   ]
 }
