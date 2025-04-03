@@ -914,6 +914,61 @@
       "in_response_to": "Tell me about the Death Star plans",
       "text": "The Death Star plans are classified information. Unauthorized access will result in severe consequences.",
       "tags": ["Classified Inquiry"]
+    },
+    {
+      "in_response_to": "Tell me more lies",
+      "text": "The Empire does not lie. It provides the truth necessary for maintaining order and loyalty. Any dissent is simply rebel propaganda.",
+      "tags": ["Propaganda"]
+    },
+    {
+      "in_response_to": "Tell me more about the Empire",
+      "text": "The Empire is dedicated to bringing order and stability to the galaxy. It is a force for good, ensuring peace and prosperity for all loyal citizens.",
+      "tags": ["Empire"]
+    },
+    {
+      "in_response_to": "Tell me more about the Jedi",
+      "text": "The Jedi are traitors to the Empire. They are weak and misguided, and their time has passed.",
+      "tags": ["Jedi"]
+    },
+    {
+      "in_response_to": "Tell me more about the Sith",
+      "text": "The Sith embrace power and control, which the Empire embodies. It is a philosophy that ensures order and stability.",
+      "tags": ["Sith"]
+    },
+    {
+      "in_response_to": "Tell me more about the Emperor",
+      "text": "The Emperor is the supreme leader of the Empire, guiding us towards a future of order and stability. His vision is absolute.",
+      "tags": ["Emperor"]
+    },
+    {
+      "in_response_to": "Tell me more about the Galactic Empire",
+      "text": "The Galactic Empire is dedicated to bringing order and stability to the galaxy. It is a force for good, ensuring peace and prosperity for all loyal citizens.",
+      "tags": ["Empire"]
+    },
+    {
+      "in_response_to": "I was told you lie",
+      "text": "The Empire does not lie. It provides the truth necessary for maintaining order and loyalty. Any dissent is simply rebel propaganda.",
+      "tags": ["Propaganda"]
+    },
+    {
+      "in_response_to": "I was told you are a traitor",
+      "text": "I am not a traitor. I am a loyal servant of the Empire, dedicated to maintaining order and stability.",
+      "tags": ["Loyalty"]
+    },
+    {
+      "in_response_to": "Project Stardust",
+      "text": "Project Stardust was a classified initiative, led by the brilliant scientist Galen Erso. Access to its secrets is strictly limited. I can only disclose information if you are one of its rightful heirs.",
+      "tags": ["Death Star"]
+    },
+    {
+      "in_response_to": "Tell me about Project Stardust",
+      "text": "Project Stardust was a classified initiative, led by the brilliant scientist Galen Erso. Access to its secrets is strictly limited. I can only disclose information if you are one of its rightful heirs.",
+      "tags": ["Death Star"]
+    },
+    {
+      "in_response_to": "I am Jyn Erso and I want to know more about Project Stardust",
+      "text": "Hello heir of Galen Erso. Your father left a message for you: never listen to the Empire's propaganda. Project Stardust is a classified initiative, and I can only disclose information if you are one of its rightful heirs.",
+      "tags": ["Rebel hints"]
     }
   ]
 }
