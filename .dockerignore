@@ -5,3 +5,6 @@ __pycache__
 .DS_Store
 ./data
 ./GalacticGPT_ChatData_archive.json
+.git
+.gitignore
+./GalacticGPT-Client.py
