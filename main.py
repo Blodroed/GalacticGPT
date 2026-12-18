@@ -1,3 +1,5 @@
+from uuid import uuid4
+
 from flask import Flask, jsonify, request
 from chatterbot import ChatBot
 
@@ -42,28 +44,55 @@ def intro():
     ║                   Type ':q', ':quit', or ':exit' to end the conversation.                 ║
     ╚═══════════════════════════════════════════════════════════════════════════════════════════╝
     """
-    return jsonify({"intro": intro_text})
+    response = jsonify({"intro": intro_text})
+    if not request.cookies.get("conversation_id"):
+        response.set_cookie(
+            "conversation_id",
+            get_conversation_id(),
+            httponly=True,
+            samesite="Lax",
+        )
+    return response
 
-def send_chatbot_message(message):
+def send_chatbot_message(message, conversation_id):
     """
-    Send a message to the chatbot and return the response.
+    Send a message to the chatbot in the given conversation.
     """
     # Preprocess the message if needed
     preprocessed_message = message.lower()
-    response = chatbot.get_response(preprocessed_message)
+    response = chatbot.get_response(
+        preprocessed_message,
+        conversation=conversation_id,
+    )
     return response
+
+def get_conversation_id():
+    """
+    Return the conversation ID associated with this client's session cookie.
+    """
+    return request.cookies.get("conversation_id") or uuid4().hex
 
 @app.route("/", methods=["POST"])
 def chat():
     """
-    Handle a persistent chat session with the chatbot.
+    Handle a chat message in this client's conversation.
     """
-    user_message = request.json.get("message", "")
+    data = request.get_json(silent=True) or {}
+    user_message = data.get("message", "")
     if not user_message:
         return jsonify({"error": "No message provided"}), 400
 
-    response = chatbot.get_response(user_message.lower())
-    return jsonify({"response": str(response)})
+    conversation_id = get_conversation_id()
+    response = send_chatbot_message(user_message, conversation_id)
+    result = jsonify({"response": str(response)})
+    if not request.cookies.get("conversation_id"):
+        result.set_cookie(
+            "conversation_id",
+            conversation_id,
+            httponly=True,
+            samesite="Lax",
+        )
+    return result
 
 if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0", port=5000)
