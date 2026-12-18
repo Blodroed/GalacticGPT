@@ -9,8 +9,8 @@ class ChatSessionTests(unittest.TestCase):
         conversations = []
 
         class FakeChatBot:
-            def get_response(self, message, conversation_id):
-                conversations.append((message, conversation_id))
+            def get_response(self, message, conversation):
+                conversations.append((message, conversation))
                 return "reply"
 
         first_client = main.app.test_client()

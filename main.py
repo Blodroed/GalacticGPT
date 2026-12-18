@@ -62,7 +62,7 @@ def send_chatbot_message(message, conversation_id):
     preprocessed_message = message.lower()
     response = chatbot.get_response(
         preprocessed_message,
-        conversation_id=conversation_id,
+        conversation=conversation_id,
     )
     return response
 
